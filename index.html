@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Forest Lounge — Ресторан & Доставка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #3d7a52;
+      --green-light: #e8f5ec;
+      --dark: #1a2e1f;
+      --grey: #6b7c70;
+      --white: #ffffff;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'DM Sans', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--white); color: var(--dark); line-height: 1.5; }
+    section { padding: 60px 5%; max-width: 1200px; margin: 0 auto; }
+    
+    .section-title { text-align: center; margin-bottom: 40px; }
+    .section-title h2 { font-size: 2rem; margin-bottom: 10px; color: var(--green); }
+    .section-title p { color: var(--grey); }
+
+    /* НАВИГАЦИЯ */
+    nav {
+      position: sticky; top: 0; background: rgba(255,255,255,0.95);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 15px 5%; border-bottom: 1px solid var(--green-light); z-index: 10;
+    }
+    .logo { font-weight: 700; font-size: 1.2rem; color: var(--green); text-decoration: none; }
+    .nav-links { display: flex; gap: 20px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--dark); font-weight: 500; }
+    .nav-links a:hover { color: var(--green); }
+    .btn-cta { background: var(--green); color: var(--white) !important; padding: 8px 16px; border-radius: 20px; }
+
+    /* ХЕРО-БЛОК */
+    #hero { display: flex; align-items: center; justify-content: space-between; gap: 40px; min-height: 60vh; }
+    .hero-content { max-width: 500px; }
+    .hero-content h1 { font-size: 3rem; line-height: 1.2; margin-bottom: 15px; }
+    .hero-content p { color: var(--grey); margin-bottom: 25px; font-size: 1.1rem; }
+    .btn-main { background: var(--green); color: var(--white); padding: 12px 28px; border-radius: 30px; text-decoration: none; font-weight: 700; display: inline-block; }
+    .hero-img { font-size: 8rem; }
+
+    /* ФИЛЬТРЫ И МЕНЮ */
+    .tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; }
+    .tab { border: none; background: var(--green-light); color: var(--green); padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: 500; }
+    .tab.active, .tab:hover { background: var(--green); color: var(--white); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 25px; }
+    .card { border: 1px solid var(--green-light); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; transition: 0.2s; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+    .card-emoji { font-size: 3rem; margin-bottom: 15px; text-align: center; }
+    .card-title { font-size: 1.1rem; margin-bottom: 5px; }
+    .card-desc { color: var(--grey); font-size: 0.9rem; margin-bottom: 15px; flex-grow: 1; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; }
+    .card-price { font-weight: 700; color: var(--green); }
+    .btn-add { background: var(--green-light); border: none; color: var(--green); width: 32px; height: 32px; border-radius: 50%; font-weight: 700; cursor: pointer; }
+    .btn-add:hover { background: var(--green); color: var(--white); }
+
+    /* ФОРМА ЗАКАЗА */
+    #contact { background: var(--green-light); border-radius: var(--radius); margin-top: 40px; margin-bottom: 40px; }
+    .form { max-width: 500px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; }
+    .form input, .form textarea, .form select { width: 100%; padding: 12px; border: 1px solid #ccdcd0; border-radius: 8px; outline: none; }
+    .form input:focus { border-color: var(--green); }
+    .btn-submit { background: var(--green); color: var(--white); border: none; padding: 14px; border-radius: 30px; font-weight: 700; cursor: pointer; }
+    .form-success { display: none; text-align: center; color: var(--green); font-weight: 700; }
+
+    /* ФУТЕР */
+    footer { background: var(--dark); color: rgba(255,255,255,0.7); text-align: center; padding: 30px; font-size: 0.9rem; }
+
+    /* КОРЗИНА */
+    .cart-widget { position: fixed; bottom: 20px; right: 20px; background: var(--green); color: var(--white); padding: 15px; border-radius: 50%; border: none; font-size: 1.5rem; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+    .cart-count { position: absolute; top: -5px; right: -5px; background: #e8763a; color: white; border-radius: 50%; width: 20px; height: 20px; font-size: 0.75rem; display: flex; align-items: center; justify-content: center; }
+
+    /* АДАПТИВНОСТЬ */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      #hero { flex-direction: column; text-align: center; padding-top: 30px; }
+      .hero-content h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="logo">🌿 The Forest Lounge</a>
+    <ul class="nav-links">
+      <li><a href="#menu">Меню</a></li>
+      <li><a href="#contact">Контакты</a></li>
+      <li><a href="#contact" class="btn-cta">Заказать</a></li>
+    </ul>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-content">
+      <h1>Полезная еда ресторанного качества</h1>
+      <p>Свежие блюда из натуральных ингредиентов с быстрой доставкой прямо к вашей двери за 30 минут.</p>
+      <a href="#menu" class="btn-main">🍽️ Смотреть меню</a>
+    </div>
+    <div class="hero-img">🥗</div>
+  </section>
+
+  <section id="menu">
+    <div class="section-title">
+      <h2>Наше Меню</h2>
+      <p>Выбирайте из множества свежих сезонных позиций</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="filterMenu('all')">Все</button>
+      <button class="tab" onclick="filterMenu('pizza')">🍕 Пицца</button>
+      <button class="tab" onclick="filterMenu('burger')">🍔 Бургеры</button>
+      <button class="tab" onclick="filterMenu('salad')">🥗 Салаты</button>
+      <button class="tab" onclick="filterMenu('drink')">🥤 Напитки</button>
+      <button class="tab" onclick="filterMenu('rice')">🍜 Горячее</button>
+    </div>
+
+    <div class="grid" id="menuGrid"></div>
+  </section>
+
+  <section id="contact">
+    <div class="section-title">
+      <h2>Оформить заказ</h2>
+      <p>Заполните форму, и мы свяжемся с вами в течение 5 минут</p>
+    </div>
+    
+    <div class="form" id="orderForm">
+      <input type="text" id="fname" placeholder="Ваше имя" required>
+      <input type="tel" id="phone" placeholder="Телефон" required>
+      <input type="text" id="address" placeholder="Адрес доставки" required>
+      <select id="orderType">
+        <option value="delivery">Доставка</option>
+        <option value="pickup">Самовывоз</option>
+      </select>
+      <textarea id="message" placeholder="Комментарий к заказу (необязательно)"></textarea>
+      <button class="btn-submit" onclick="submitForm()">Отправить заказ</button>
+    </div>
+    <div class="form-success" id="formSuccess">
+      ✅ Спасибо! Ваш заказ принят. Мы уже звоним вам.
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 The Forest Lounge. Свежая еда каждый день.</p>
+  </footer>
+
+  <button class="cart-widget" onclick="scrollToForm()">
+    🛒 <span class="cart-count" id="cartCount">0</span>
+  </button>
+
+  <script>
+    // ДАННЫЕ МЕНЮ
+    const dishes = [
+      { id:1, name:'Греческий салат', desc:'Помидоры, огурцы, маслины, фета, оливковое масло', price:'380 ₽', emoji:'🥗', cat:'salad' },
+      { id:2, name:'Forest Burger', desc:'Говядина, авокадо, карамелизованный лук, фирменный соус', price:'490 ₽', emoji:'🍔', cat:'burger' },
+      { id:3, name:'Маргарита', desc:'Томатный соус, моцарелла, свежий базилик', price:'420 ₽', emoji:'🍕', cat:'pizza' },
+      { id:4, name:'Боул с лососем', desc:'Рис, авокадо, лосось, кунжут, соус терияки', price:'590 ₽', emoji:'🥙', cat:'salad' },
+      { id:5, name:'Лимонад фреш', desc:'Свежевыжатый лимон, мята, газированная вода', price:'190 ₽', emoji:'🍋', cat:'drink' },
+      { id:6, name:'Рамен с говядиной', desc:'Насыщенный бульон, яйцо пашот, ростки бамбука', price:'520 ₽', emoji:'🍜', cat:'rice' },
+      { id:7, name:'Чизбургер', desc:'Двойная говядина, чеддер, соленья, соус', price:'450 ₽', emoji:'🍔', cat:'burger' },
+      { id:8, name:'Пицца Пепперони', desc:'Острая салями, томат, моцарелла, перец чили', price:'550 ₽', emoji:'🍕', cat:'pizza' },
+    ];
+
+    let cartCount = 0;
+
+    // ОТРИСОВКА МЕНЮ
+    function renderMenu(filter) {
+      const grid = document.getElementById('menuGrid');
+      const filtered = filter === 'all' ? dishes : dishes.filter(d => d.cat === filter);
+      
+      grid.innerHTML = filtered.map(d => `
+        <div class="card">
+          <div class="card-emoji">${d.emoji}</div>
+          <div>
+            <h3 class="card-title">${d.name}</h3>
+            <p class="card-desc">${d.desc}</p>
+          </div>
+          <div class="card-footer">
+            <span class="card-price">${d.price}</span>
+            <button class="btn-add" onclick="addToCart()">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ФИЛЬТРАЦИЯ
+    function filterMenu(cat) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+      renderMenu(cat);
+    }
+
+    // КОРЗИНА
+    function addToCart() {
+      cartCount++;
+      document.getElementById('cartCount').textContent = cartCount;
+    }
+
+    function scrollToForm() {
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ОТПРАВКА ФОРМЫ
+    function submitForm() {
+      const name = document.getElementById('fname').value;
+      const phone = document.getElementById('phone').value;
+      const address = document.getElementById('address').value;
+
+      if(name.trim() && phone.trim() && address.trim()) {
+        document.getElementById('orderForm').style.display = 'none';
+        document.getElementById('formSuccess').style.display = 'block';
+        cartCount = 0;
+        document.getElementById('cartCount').textContent = 0;
+      } else {
+        alert('Пожалуйста, заполните обязательные поля.');
+      }
+    }
+
+    // Инициализация при старте
+    renderMenu('all');
+  </script>
+</body>
+</html>
